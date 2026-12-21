@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 def teach(q):
     req=Request("https://api.openai.com/v1/responses", data=json.dumps({
         "model":os.environ["OPENAI_MODEL"],"store":False,"input":q,
-        "instructions":"Ucz Pythona po polsku. Odpowiadaj w maksymalnie trzech krótkich zdaniach.",
+        "instructions":"Ucz Pythona, SQL i uczenia maszynowego po polsku. Odpowiadaj w maksymalnie trzech krótkich zdaniach.",
         "max_output_tokens":600
     }).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
     with urlopen(req, timeout=35) as f:

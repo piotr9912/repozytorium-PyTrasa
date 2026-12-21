@@ -1,10 +1,15 @@
-# PyTrasa 0.1 • Android 10+
+# PyTrasa 0.2 • Android 10+
 Wersja testowa podpisana kluczem deweloperskim. Instalator APK otwórz na swoim telefonie. Jeżeli Android pyta o instalację z tego źródła, zezwól tylko dla zaufanego pliku i po instalacji cofnij to uprawnienie. Nie wyłączaj Play Protect.
 
-## Pierwsza lekcja
-1. Wybierz „Odczytaj pytanie”. Jeżeli nie ma głosu, sprawdź głośność multimediów i dostępność polskiego głosu w ustawieniach syntezy mowy Androida.
-2. Naciśnij „Odpowiedz głosem” i podaj liczbę. W pierwszym zadaniu poprawna odpowiedź to 25. Rozpoznawanie obsługuje systemowa aplikacja mowy, która może wysyłać dźwięk do swojego dostawcy. Alternatywnie wpisz liczbę. Licznik zlicza osobne rozwiązane zadania lokalnie.
-3. Tryb audio czyta od bieżącego zadania do końca zestawu. Po pytaniu masz 8 sekund na odpowiedź w myślach. Ten tryb nie nagrywa ani nie ocenia. Utrzymuje włączony ekran, przejście do innej aplikacji przerywa lekcję. Używaj w bezpiecznym miejscu, np. jako pasażer.
+## Nauka w drodze
+
+Wersja 0.2 zachowuje identyfikatory pierwszych dziesięciu ćwiczeń. Przy aktualizacji z oryginalnego APK 0.1 wybierz „Aktualizuj”. Nie odinstalowuj starej wersji, bo usuniesz lokalne wyniki.
+
+1. Wybierz zestaw u góry ekranu. Masz 20 zadań z Pythona, 12 z SQL i 8 z uczenia maszynowego. W SQL możesz wyświetlić dane tabel. Pierwsze zadanie z podstaw Pythona ma wynik 25.
+2. Naciśnij „Mów” i podaj wynik lub pojedynczą komendę. „Dalej” i „wstecz” zmieniają zadanie, „powtórz” czyta pytanie, „wyjaśnij” podaje rozwiązanie, „start” uruchamia lekcję, „stop” ją zatrzymuje. Przejście z automatycznej lekcji do ręcznego sterowania zatrzymuje odtwarzanie. Mikrofon nie nasłuchuje w tle. Systemowa aplikacja rozpoznawania mowy może przesyłać dźwięk do swojego dostawcy. Jeśli brakuje głosu, sprawdź polską syntezę mowy i głośność multimediów.
+3. Licznik poprawnie rozwiązanych zadań uwzględnia wcześniejsze wyniki. Trafność liczy wszystkie niepuste ręcznie lub głosowo sprawdzone próby od wersji 0.2. Błędne odpowiedzi, także błędy rozpoznawania liczb, trafiają do zestawu powtórek. Prawidłowa odpowiedź usuwa zadanie z powtórek.
+4. W „Czas i tempo lektora” wybierz 4, 8, 12, 20 lub 30 sekund na namysł i tempo od 70 do 130%. Naciśnij „Słuchaj w tle”. Lekcja zaczyna się od bieżącego zadania i przechodzi raz przez cały wybrany zestaw. Po pytaniu jest przerwa, potem wynik i objaśnienie. Ten tryb nie nagrywa ani nie ocenia odpowiedzi.
+5. Odtwarzanie korzysta z usługi multimedialnej Androida. Możesz zablokować ekran i używać systemowego panelu multimediów. Wznowienie powtarza pytanie, po pięciu minutach pauzy usługa się zamyka. Do zatrzymania służy też przycisk w aplikacji. Sprawdź najpierw działanie jako pasażer lub w domu.
 
 ## Rokid Glasses z wyświetlaczem
 Sparuj sprzęt w Hi Rokid. Wybierz go jako wyjście dźwięku multimediów Androida. Jeśli Hi Rokid udostępnia wybór aplikacji do przekazywania powiadomień, włącz PyTrasa. Dostęp do powiadomień może ujawniać inne komunikaty, sprawdź zakres uprawnień, zwłaszcza na telefonie służbowym.

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 B="$ANDROID_HOME/build-tools/35.0.0"
 J="$ANDROID_HOME/platforms/android-35/android.jar"
 mkdir -p out/classes
-javac --release 8 -encoding UTF-8 -cp "$J" -d out/classes Main.java Cards.java
+javac --release 8 -encoding UTF-8 -cp "$J" -d out/classes Main.java Cards.java AudioLesson.java
 "$B/d8" --min-api 29 --lib "$J" --output out $(find out/classes -name '*.class')
 "$B/aapt2" compile --dir res -o out/res.zip
 "$B/aapt2" link -I "$J" --manifest AndroidManifest.xml -o out/base.apk out/res.zip
