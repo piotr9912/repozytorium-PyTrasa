@@ -1,0 +1,40 @@
+Indexing|What is at index one in ten, twenty-five, thirty?|Index zero is first, so index one selects the second item.
+Status count|The statuses are OK, FAIL and FAIL. How many failures are there?|Count checks for exact matches.
+Net flow|Add eighty, minus twenty and ten. What is the net flow?|Sum keeps the signs of the numbers.
+Range|What is the sum of range from one up to but excluding five?|The four numbers are one, two, three and four.
+Filtering|Sum only the values greater than five among three, five and eight.|The strict comparison excludes five.
+Default value|Only PLN is present. Get EUR with a default of zero. What is returned?|A missing key returns the supplied default.
+Unique IDs|How many different IDs are in one, one, two, four, four?|A set keeps each value once.
+Modulo|What is the remainder of seventeen divided by five?|Three groups of five leave two.
+Slicing|Sum indices one and two in four, six, eight, nine.|Slice stop three is excluded.
+Functions|A function multiplies by a default rate of two. What does it return for six?|The omitted rate uses the default.
+Powers|What is two to the fourth power?|Double star denotes exponentiation.
+Floor division|How many full batches of five fit into twenty-three?|Floor division rounds down.
+Last item|Prices are five, six and nine. What is at index minus one?|Negative indices count from the end.
+Balance|Subtract eight from a balance of twenty.|Minus equals stores the difference.
+Strings|How many characters are in SWIFT?|Length counts the characters.
+Casting|Convert the string twelve to an integer and add three.|Integer conversion enables arithmetic.
+Zip|Zip two lists of lengths three and two. How many pairs result?|Zip stops at the shorter input.
+Aliasing|Two names refer to a list of length two. Append once through the second name. What is the first length now?|Both names refer to the same list.
+Sorting|Sort nine, two and six in ascending order. What is at index one?|The middle value is second.
+Booleans|Sum true, false and true.|True counts as one and false as zero.
+Row count|Three deposits and one withdrawal. How many rows does count star return?|Every row counts.
+Where|How many amounts exceed five among five, ten, fifteen and minus ten?|Only ten and fifteen qualify.
+Net amount|Sum five, ten, fifteen and minus ten.|The withdrawal reduces the total.
+Average|Average five, ten and fifteen.|Divide thirty by three.
+Distinct|Count unique currencies among euro, euro, zloty and dollar.|Distinct removes duplicate currencies.
+Nulls|Count non-null fees among one, zero, null and two.|Zero counts, null does not.
+Coalesce|Replace null by four in one, zero, null, two and sum the fees.|Coalesce returns the first non-null value.
+Between|How many of five, ten, fifteen and minus ten are between five and fifteen inclusive?|Both endpoints qualify.
+Having|Only euros have two rows, five and ten. What is the sum for the group with multiple rows?|Having filters after grouping.
+Offset|What is the second largest of five, ten, fifteen and minus ten?|Skip the largest and take the next.
+Inner join|Two euros, one zloty and one dollar. Only euro and zloty have a single matching rate. How many inner join rows?|The unmatched dollar is omitted.
+Left join|Four trades, three with one rate each, one without. How many left join rows?|The unmatched trade remains.
+Train split|Hold out twenty of a hundred observations. How many remain?|Test data stay separate from training.
+Accuracy|Nine correct predictions out of ten. What percentage is correct?|Divide correct predictions by all predictions.
+Precision|Three of four alerts were correct. What is precision as a percent?|Divide true alerts by all alerts.
+Recall|Three out of five actual failures were found. What is recall as a percent?|Divide detected failures by actual failures.
+Absolute error|The prediction is fifteen and the actual value eight. What is the absolute error?|Take the magnitude of the difference.
+MAE|Errors are minus two and four. What is mean absolute error?|Average the magnitudes.
+MSE|Errors are two and four. What is mean squared error?|Average four and sixteen.
+Regression|Multiply five by three and add two. What does the model predict?|Add the intercept after multiplying by the weight.

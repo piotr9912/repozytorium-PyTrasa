@@ -1,0 +1,17 @@
+PyTrasa 1.0 uses the following Android components.
+
+PdfBox-Android 2.0.27.0, Tom Roush and contributors
+https://github.com/TomRoush/PdfBox-Android
+Based on Apache PDFBox, The Apache Software Foundation.
+https://pdfbox.apache.org/
+Google Gson 2.10.1, Google Inc.
+https://github.com/google/gson
+Kotlin standard library 2.1.0, JetBrains and contributors
+https://github.com/JetBrains/kotlin
+
+The above projects use the Apache License, Version 2.0 (Apache-2.0.txt).
+Embedded third-party resources retain their original notices.
+
+Rokid CXR-L client-l 1.0.1, Rokid
+https://developerdoc.rokid.com/sdk?lang=en
+Subject to the vendor's SDK terms. Consult the vendor before redistribution.

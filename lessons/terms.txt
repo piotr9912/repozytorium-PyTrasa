@@ -1,0 +1,47 @@
+4|ReLU|zeruje ujemne wejścia i zachowuje dodatnie|clips negative inputs to zero and preserves positive inputs|ujemna aktywacja ma dać zero|a negative activation should become zero
+4|Dropout|losowo wyłącza aktywacje podczas treningu|randomly masks activations during training|ograniczasz współzależność neuronów przez losowanie|you reduce co-adaptation by random masking
+4|Backpropagation|oblicza gradienty od wyjścia wstecz|computes gradients backwards from the output|potrzebujesz pochodnych straty po wagach|you need loss derivatives with respect to weights
+4|Softmax|normalizuje logity do rozkładu prawdopodobieństwa|normalizes logits into a probability distribution|wyniki klas mają sumować się do jedności|class probabilities must sum to one
+4|Convolution|stosuje wspólny filtr w wielu położeniach|applies a shared filter at multiple locations|szukasz tej samej krawędzi w różnych miejscach|you detect the same edge at different positions
+4|Early stopping|kończy trening po zaniku poprawy walidacji|stops training after validation stalls|wynik walidacji pogarsza się od pięciu epok|validation has worsened for five epochs
+4|Adam|wykorzystuje momenty gradientów do adaptacji kroku|adapts update steps using gradient moments|potrzebujesz optymalizatora z dwiema średnimi ruchomymi|you want an optimizer with two moving averages
+4|Batch normalization|normalizuje aktywacje na podstawie statystyk partii podczas treningu|normalizes activations using batch statistics during training|warstwa ma śledzić średnią i wariancję partii|a layer must track batch mean and variance
+5|Tokenizer|dzieli tekst na jednostki modelu|splits text into model units|musisz policzyć jednostki wejściowe tekstu|you need to count input text units
+5|Embedding|koduje obiekt jako wektor|maps an object to a vector|chcesz reprezentować zdania punktami w przestrzeni|you want sentences represented as points in space
+5|Self-attention|waży informacje między pozycjami tej samej sekwencji|weights information across positions of the same sequence|zaimek ma skorzystać z kontekstu wcześniejszych słów|a pronoun needs context from earlier words
+5|Causal mask|blokuje dostęp do przyszłych pozycji|blocks access to future positions|trenujesz dekoder bez podglądania kolejnych słów|you train a decoder without peeking ahead
+5|Temperature|skaluje logity przed losowaniem|rescales logits before sampling|chcesz spłaszczyć rozkład przez zwiększenie parametru|you want to flatten the distribution by raising a parameter
+5|Top-p|ogranicza losowanie według skumulowanej masy prawdopodobieństwa|restricts sampling by cumulative probability mass|wybierasz najmniejszy zbiór najczęstszych tokenów pokrywający 90 procent masy|you retain the most likely tokens covering ninety percent of mass
+5|KV cache|zachowuje klucze i wartości poprzednich pozycji|reuses keys and values from previous positions|przy generacji unikasz ponownego liczenia wcześniejszych kluczy|you avoid recomputing previous keys during generation
+5|RoPE|koduje pozycje przez obrót zapytań i kluczy|encodes positions by rotating queries and keys|potrzebujesz obrotowego kodowania pozycji|you need rotary position encoding
+6|Chunking|dzieli dokumenty na fragmenty|splits documents into passages|podręcznik nie mieści się w jednym fragmencie|a manual is too long for one passage
+6|BM25|ocenia dopasowanie leksykalne z korektą długości|scores lexical matches with length normalization|szukasz dokładnego symbolu instrumentu według częstości słów|you search for an exact ticker by term frequency
+6|Reranker|ponownie porządkuje wybrane wyniki|reorders shortlisted results|z pięćdziesięciu trafień chcesz wybrać trzy według dokładniejszego modelu|you rescore fifty hits to select three
+6|Metadata filter|ogranicza wyniki według atrybutów dokumentów|restricts results by document attributes|chcesz wyłącznie raporty za dany rok|you only want reports from a given year
+6|Hybrid search|łączy wyszukiwanie słowne z wektorowym|combines lexical and vector retrieval|liczy się jednocześnie numer sprawy i sens opisu|both case ID and semantic meaning matter
+6|Recall at K|mierzy udział istotnych dokumentów znalezionych w pierwszych K|measures the fraction of relevant documents found in the top K|sprawdzasz pokrycie wszystkich znanych trafień przez pierwszą dziesiątkę|you check coverage of all known relevant items in the top ten
+7|Tool calling|umożliwia modelowi zaproponowanie wywołania funkcji|lets a model request a function call|agent chce pobrać saldo przez funkcję|an agent requests a balance through a function
+7|Human in the loop|włącza decyzję człowieka do procesu|includes a human decision in a workflow|operator musi zatwierdzić przelew|an operator must approve a transfer
+7|Router|kieruje zadanie do odpowiedniego wykonawcy|directs a task to a suitable worker|zgłoszenia trzeba rozdzielić według kategorii|tickets need dispatch by category
+7|Step limit|ogranicza liczbę kroków|caps the number of steps|agent powtarza plan w nieskończoność|an agent repeats its plan indefinitely
+7|Trace|rejestruje przebieg pojedynczego wykonania|records the path of a single run|szukasz etapu z największym opóźnieniem w jednym przebiegu|you inspect which step delayed one run
+7|Idempotency key|identyfikuje ponowienia tej samej operacji|identifies retries of the same operation|ponowienie żądania nie powinno utworzyć kolejnego zlecenia|a retry should not create a second order
+8|Node|realizuje krok obliczeń w grafie|performs a computation in a graph|dodajesz funkcję analizy dokumentu do grafu|you add a document analysis function to a graph
+8|Conditional edge|wybiera przejście na podstawie stanu|chooses a transition based on state|wynik kontroli decyduje o następnym węźle|a check determines the next node
+8|Checkpointer|zapisuje stan grafu pomiędzy krokami|persists graph state between steps|chcesz wznowić przerwany proces|you want to resume an interrupted process
+8|Reducer|określa sposób łączenia aktualizacji stanu|defines how state updates are combined|dwa węzły dopisują wyniki do jednej listy|two nodes append to a shared list
+9|MCP host|zarządza połączeniami klientów w aplikacji AI|manages client connections in the AI application|projektujesz środowisko utrzymujące kilka klientów protokołu|you design an application managing multiple protocol clients
+9|MCP tool|udostępnia wywoływaną operację|exposes a callable operation|chcesz wywołać funkcję liczącą prowizję|you need a callable fee calculator
+9|MCP resource|udostępnia dane pod identyfikatorem URI|exposes data at a URI|aplikacja ma odczytać dokument o znanym adresie|an app reads a document at a known address
+9|MCP prompt|udostępnia szablon wiadomości|exposes a message template|użytkownik wybiera gotowy wzorzec analizy|a user selects a reusable analysis template
+10|Depends|deklaruje zależność funkcji obsługi żądania|declares a dependency for a request handler|kilka tras ma korzystać z jednej funkcji pobierającej użytkownika|several routes need one user lookup dependency
+10|BaseModel|definiuje model danych Pydantic|defines a Pydantic data model|chcesz klasę walidującą strukturę danych wejściowych|you need a class validating input structure
+10|HTTPException|przerywa obsługę i sygnalizuje błąd HTTP|interrupts processing with an HTTP error|chcesz zgłosić kod 404 z opisem|you want to raise a 404 with details
+10|APIRouter|grupuje powiązane trasy|groups related routes|wydzielasz wszystkie endpointy raportowania do modułu|you group reporting endpoints into a module
+11|Dockerfile|opisuje instrukcje budowania obrazu|specifies image build instructions|zapisujesz kroki instalacji bibliotek w obrazie|you specify installation steps inside an image
+11|Volume|utrzymuje dane poza warstwą zapisu kontenera|persists data outside a container writable layer|pliki mają przetrwać wymianę kontenera|files must survive container replacement
+11|Readiness probe|sprawdza gotowość do przyjmowania ruchu|checks readiness to receive traffic|usługa ma czekać na załadowanie modelu przed przyjęciem ruchu|the service must load its model before receiving traffic
+11|Autoscaling|dostosowuje liczbę instancji do obciążenia|adjusts instance count to demand|przy wzroście ruchu chcesz automatycznie zwiększyć liczbę replik|you want more replicas as traffic grows
+12|Cache|przechowuje wyniki do ponownego użycia|stores results for reuse|ten sam raport jest wielokrotnie przeliczany|the same report is repeatedly recomputed
+12|Queue|buforuje zadania między producentem a konsumentem|buffers work between producer and consumer|nagły napływ zadań przeciąża proces roboczy|a burst of work overwhelms a worker
+12|Circuit breaker|czasowo blokuje wywołania po serii awarii|temporarily blocks calls after repeated failures|niedostępna usługa otrzymuje lawinę ponowień|a failing service receives a retry storm

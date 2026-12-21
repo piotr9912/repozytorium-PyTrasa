@@ -27,6 +27,19 @@ public class AudioLesson extends Service {
   SharedPreferences prefs;
   int[] queue;
   int pos, serial;
+  long since, limit;
+  boolean podcast;
+
+  void logTime() {
+    if (since != 0) {
+      long now = SystemClock.elapsedRealtime();
+      long elapsed = now - since;
+      School.time(elapsed);
+      limit -= elapsed;
+      since = now;
+    }
+  }
+
   boolean ready, paused, answer;
   final BroadcastReceiver unplug =
       new BroadcastReceiver() {
@@ -41,6 +54,7 @@ public class AudioLesson extends Service {
 
   public void onCreate() {
     super.onCreate();
+    School.init(this);
     prefs = getSharedPreferences("Main", 0);
     getSystemService(NotificationManager.class)
         .createNotificationChannel(
@@ -96,7 +110,10 @@ public class AudioLesson extends Service {
                 timer.post(
                     () -> {
                       if (engine == null) return;
-                      if (status != 0 || engine.setLanguage(Locale.forLanguageTag("pl-PL")) < 0) {
+                      if (status != 0
+                          || engine.setLanguage(
+                                  School.lang == 0 ? Locale.forLanguageTag("pl-PL") : Locale.US)
+                              < 0) {
                         fail();
                         return;
                       }
@@ -131,11 +148,11 @@ public class AudioLesson extends Service {
     timer.postDelayed(
         () -> {
           if (valid(id)) {
-            if (answer) skip(1);
+            if (answer || podcast) skip(1);
             else read(true);
           }
         },
-        answer ? 2300 : prefs.getInt("seconds", 8) * 1000L);
+        podcast ? 950 : answer ? 2300 : prefs.getInt("seconds", 8) * 1000L);
   }
 
   void fail() {
@@ -145,6 +162,8 @@ public class AudioLesson extends Service {
 
   public int onStartCommand(Intent intent, int flags, int id) {
     if (intent != null && "start".equals(intent.getAction())) {
+      podcast = intent.getBooleanExtra("podcast", false);
+      limit = intent.getIntExtra("duration", 15) * 60000L;
       queue = intent.getIntArrayExtra("queue");
       pos = 0;
       current = queue[0];
@@ -161,6 +180,7 @@ public class AudioLesson extends Service {
 
   void start() {
     paused = false;
+    since = SystemClock.elapsedRealtime();
     caption = "Przygotowuję lekcję…";
     update();
     if (getSystemService(AudioManager.class).requestAudioFocus(focus)
@@ -180,6 +200,7 @@ public class AudioLesson extends Service {
   void skip(int step) {
     if (!active) return;
     pos = Math.max(0, pos + step);
+    if (pos >= queue.length && podcast && limit > 0) pos = 0;
     if (pos >= queue.length) {
       finish();
       return;
@@ -195,10 +216,20 @@ public class AudioLesson extends Service {
     if (!active || paused || !ready) return;
     timer.removeCallbacksAndMessages(null);
     serial++;
-    wake.acquire(90000L);
+    wake.acquire(160000L);
     answer = solution;
-    String[] c = Cards.data[current];
-    caption = solution ? "Wynik to " + c[3] + ". " + c[4] : c[0] + ". " + c[2];
+    logTime();
+    if (limit <= 0) {
+      finish();
+      return;
+    }
+    Deck c = School.all[current];
+    int lang = School.lang;
+    caption =
+        podcast
+            ? c.name[lang] + ". " + c.q[lang] + " " + c.solution(lang)
+            : solution ? c.solution(lang) : c.name[lang] + ". " + c.question(lang);
+    Glasses.show(School.shortText(current, solution));
     update();
     if (!answer && prefs.getBoolean("mirror", false))
       getSystemService(NotificationManager.class)
@@ -206,13 +237,14 @@ public class AudioLesson extends Service {
               100,
               new Notification.Builder(this, "cards")
                   .setSmallIcon(android.R.drawable.ic_dialog_info)
-                  .setContentTitle(c[0])
-                  .setContentText(c[1])
-                  .setStyle(new Notification.BigTextStyle().bigText(c[1]))
+                  .setContentTitle(c.name[lang])
+                  .setContentText(School.shortText(current, false))
+                  .setStyle(
+                      new Notification.BigTextStyle().bigText(School.shortText(current, false)))
                   .setTimeoutAfter(60000)
                   .build());
     engine.setSpeechRate(prefs.getInt("speed", 100) / 100f);
-    timer.postDelayed(this::fail, 60000);
+    timer.postDelayed(this::fail, 120000);
     if (engine.speak(caption, TextToSpeech.QUEUE_FLUSH, null, String.valueOf(serial)) < 0) fail();
   }
 
@@ -222,7 +254,7 @@ public class AudioLesson extends Service {
   }
 
   void update() {
-    String title = (pos + 1) + " / " + queue.length + "   " + Cards.data[current][0];
+    String title = (pos + 1) + " / " + queue.length + "   " + School.all[current].name[School.lang];
     media.setMetadata(
         new MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, title)
@@ -273,6 +305,8 @@ public class AudioLesson extends Service {
   }
 
   void reset() {
+    logTime();
+    since = 0;
     serial++;
     timer.removeCallbacksAndMessages(null);
     if (engine != null) engine.stop();
